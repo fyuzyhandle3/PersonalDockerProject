@@ -1,0 +1,1 @@
+PS C:\Users\User\Desktop\PersonalDockerProject\backend\app> uv run -m uvicorn main:app  --reload 
