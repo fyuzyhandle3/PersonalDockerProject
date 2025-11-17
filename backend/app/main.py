@@ -1,10 +1,11 @@
+from settings import settings
 from fastapi import FastAPI
 
 from apps.users.routers import users_router
 
 
 def get_application() -> FastAPI:
-    app = FastAPI()
+    app = FastAPI(debug=settings.DEBUG)
 
     app.include_router(users_router, prefix='/users', tags=['Users', "Auth"])
 
