@@ -13,21 +13,22 @@ class DatabaseSettings(BaseSettings):
     def DATABASE_URL(self) -> str:
         url = (
             f'postgresql+asyncpg://{self.PGUSER}:{self.PGPASSWORD}@'
-            f'{self.PGHOST}/{self.PGDATABASE}?sslmode=require&channel_binding=require'
+            f'{self.PGHOST}/{self.PGDATABASE}'
         )
         return url
 
 
 
-class Settings(BaseSettings):
+class Settings(DatabaseSettings):
     DEBUG: bool = True
 
     # model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
 
-@lru_cache()
+# @lru_cache()
 def get_settings() -> Settings:
     return Settings()
 
 
 settings = get_settings()
+
